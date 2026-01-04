@@ -14,15 +14,16 @@ import { format } from 'date-fns'
 export default async function ControlDetailPage({
   params,
 }: {
-  params: { id: string }
+  params: Promise<{ id: string }>
 }) {
-  const control = await getControlById(params.id)
+  const { id } = await params
+  const control = await getControlById(id)
 
   if (!control) {
     notFound()
   }
 
-  const evidence = await getEvidenceByControlId(params.id)
+  const evidence = await getEvidenceByControlId(id)
 
   const statusColors = {
     pass: 'bg-green-50 text-green-700 border-green-200',
